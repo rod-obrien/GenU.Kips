@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace GenU.Menus.Domain
 {
     // tblSiteCodeBranchACL
-    public class TblSiteCodeBranchAcl
+    public partial class TblSiteCodeBranchAcl
     {
         public string SiteCode { get; set; } // SiteCode (Primary key) (length: 200)
         public int BranchId { get; set; } // BranchID (Primary key)
@@ -25,6 +25,13 @@ namespace GenU.Menus.Domain
         /// Parent TblSiteCode pointed by [tblSiteCodeBranchACL].([SiteCode]) (FK_tblSiteCodeBranchACL_tblSiteCodes)
         /// </summary>
         public TblSiteCode TblSiteCode { get; set; } // FK_tblSiteCodeBranchACL_tblSiteCodes
+
+        public TblSiteCodeBranchAcl()
+        {
+            InitializePartial();
+        }
+
+        partial void InitializePartial();
     }
 
 }

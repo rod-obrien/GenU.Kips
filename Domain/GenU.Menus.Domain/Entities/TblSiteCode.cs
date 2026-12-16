@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace GenU.Menus.Domain
 {
     // tblSiteCodes
-    public class TblSiteCode
+    public partial class TblSiteCode
     {
         public string SiteCode { get; set; } // SiteCode (Primary key) (length: 200)
         public bool Visible { get; set; } // Visible
@@ -39,7 +39,10 @@ namespace GenU.Menus.Domain
             TblSiteCodeBranchAcls = new List<TblSiteCodeBranchAcl>();
             TblSiteCodeManagerAcls = new List<TblSiteCodeManagerAcl>();
             TblSiteSiteCodeAcls = new List<TblSiteSiteCodeAcl>();
+            InitializePartial();
         }
+
+        partial void InitializePartial();
     }
 
 }

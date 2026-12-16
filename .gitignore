@@ -46,6 +46,9 @@ node_modules/
 *.tmp
 *.swp
 *~
+/devops/localdb/.lastBuildHash-*
+/devops/localdb/.fileHashes-*.json
+/devops/localdb/BuildAndDeployDb.completed
 
 # Operating system files
 .DS_Store

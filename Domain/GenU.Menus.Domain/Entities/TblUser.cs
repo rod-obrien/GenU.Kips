@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace GenU.Menus.Domain
 {
     // tblUsers
-    public class TblUser
+    public partial class TblUser
     {
         public int UserId { get; set; } // UserID (Primary key)
         public string UserName { get; set; } // UserName (length: 200)
@@ -54,7 +54,10 @@ namespace GenU.Menus.Domain
             TblSiteCodeManagerAcls = new List<TblSiteCodeManagerAcl>();
             TblUserDivisionBranchAcls = new List<TblUserDivisionBranchAcl>();
             TblUserSiteAcls = new List<TblUserSiteAcl>();
+            InitializePartial();
         }
+
+        partial void InitializePartial();
     }
 
 }

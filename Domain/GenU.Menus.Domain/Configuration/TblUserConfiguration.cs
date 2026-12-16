@@ -35,7 +35,7 @@ namespace GenU.Menus.Domain
             builder.Property(x => x.CreatedDate).HasColumnName(@"CreatedDate").HasColumnType("datetime2").IsRequired(false);
             builder.Property(x => x.CreatedById).HasColumnName(@"CreatedByID").HasColumnType("int").IsRequired(false);
 
-            builder.HasIndex(x => x.Disabled).HasDatabaseName("idxDisabled");
+            builder.HasIndex(x => x.Disabled).HasDatabaseName("idxDisabled").IncludeProperties("FullName", "UserDomain", "UserId", "UserName");
             builder.HasIndex(x => new { x.UserName, x.UserDomain }).HasDatabaseName("idxUserAndDomain").IsUnique();
         }
     }

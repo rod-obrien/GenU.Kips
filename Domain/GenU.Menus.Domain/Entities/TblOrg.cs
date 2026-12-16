@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace GenU.Menus.Domain
 {
     // tblOrgs
-    public class TblOrg
+    public partial class TblOrg
     {
         public int OrgId { get; set; } // OrgID (Primary key)
         public string OrgName { get; set; } // OrgName (length: 100)
@@ -21,7 +21,10 @@ namespace GenU.Menus.Domain
         public TblOrg()
         {
             Visible = true;
+            InitializePartial();
         }
+
+        partial void InitializePartial();
     }
 
 }

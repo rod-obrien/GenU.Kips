@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace GenU.Menus.Domain
 {
     // tblAccessTypes
-    public class TblAccessType
+    public partial class TblAccessType
     {
         public int AccessTypeId { get; set; } // AccessTypeID (Primary key)
         public string Title { get; set; } // Title (length: 50)
@@ -25,7 +25,10 @@ namespace GenU.Menus.Domain
         public TblAccessType()
         {
             TblUserAccessTypesAcls = new List<TblUserAccessTypesAcl>();
+            InitializePartial();
         }
+
+        partial void InitializePartial();
     }
 
 }

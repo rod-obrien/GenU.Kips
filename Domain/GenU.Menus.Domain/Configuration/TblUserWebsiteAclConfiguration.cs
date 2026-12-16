@@ -22,7 +22,7 @@ namespace GenU.Menus.Domain
             // Foreign keys
             builder.HasOne(a => a.TblWebsite).WithMany(b => b.TblUserWebsiteAcls).HasForeignKey(c => c.WebsiteId).OnDelete(DeleteBehavior.ClientSetNull).HasConstraintName("FK_tblUserWebsiteACL_tblWebsites");
 
-            builder.HasIndex(x => new { x.UserId, x.WebsiteId }).HasDatabaseName("tblUserWebsiteACL_userdetails");
+            builder.HasIndex(x => new { x.UserId, x.WebsiteId }).HasDatabaseName("tblUserWebsiteACL_userdetails").IncludeProperties("Hidden");
             builder.HasIndex(x => x.UserId).HasDatabaseName("UserID");
             builder.HasIndex(x => x.WebsiteId).HasDatabaseName("WebSiteID");
         }

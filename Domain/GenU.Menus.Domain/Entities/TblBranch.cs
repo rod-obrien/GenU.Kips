@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace GenU.Menus.Domain
 {
     // tblBranches
-    public class TblBranch
+    public partial class TblBranch
     {
         public int BranchId { get; set; } // BranchID (Primary key)
         public string BranchName { get; set; } // BranchName (length: 100)
@@ -31,7 +31,10 @@ namespace GenU.Menus.Domain
         {
             TblSiteCodeBranchAcls = new List<TblSiteCodeBranchAcl>();
             TblUserDivisionBranchAcls = new List<TblUserDivisionBranchAcl>();
+            InitializePartial();
         }
+
+        partial void InitializePartial();
     }
 
 }

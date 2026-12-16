@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace GenU.Menus.Domain
 {
     // tblUserDivisionBranchACL
-    public class TblUserDivisionBranchAcl
+    public partial class TblUserDivisionBranchAcl
     {
         public int UserId { get; set; } // UserID (Primary key)
         public int DivisionId { get; set; } // DivisionID (Primary key)
@@ -27,6 +27,13 @@ namespace GenU.Menus.Domain
         /// Parent TblUser pointed by [tblUserDivisionBranchACL].([UserId]) (FK_tblUserDivisionBranchACL_tblUsers)
         /// </summary>
         public TblUser TblUser { get; set; } // FK_tblUserDivisionBranchACL_tblUsers
+
+        public TblUserDivisionBranchAcl()
+        {
+            InitializePartial();
+        }
+
+        partial void InitializePartial();
     }
 
 }

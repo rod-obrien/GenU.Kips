@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+<Project Sdk="Microsoft.Build.Sql/2.4.0">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -27,7 +27,7 @@
     <OutputPath>bin\Release\</OutputPath>
     <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
     <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
-    <DebugType>pdbonly</DebugType>
+    <DebugType>none</DebugType>
     <Optimize>true</Optimize>
     <DefineDebug>false</DefineDebug>
     <DefineTrace>true</DefineTrace>
@@ -38,24 +38,18 @@
     <OutputPath>bin\Debug\</OutputPath>
     <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>none</DebugType>
     <Optimize>false</Optimize>
     <DefineDebug>true</DefineDebug>
     <DefineTrace>true</DefineTrace>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
-  <PropertyGroup>
-    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
-    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
-    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
-    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
-  </PropertyGroup>
-  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
-  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
   <ItemGroup>
-    <Folder Include="Properties" />
+    <Build Remove="_ManualScripts\**\*.sql" />
+  </ItemGroup>
+  <ItemGroup>
     <Folder Include="_Compare" />
     <Folder Include="_Compare\SchemaCompare" />
     <Folder Include="_ManualScripts" />
@@ -190,197 +184,6 @@
     <PreDeploy Include="Script.PreDeployment.sql" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="dbo\Tables\x_UnregisteredSupplier.sql" />
-    <Build Include="dbo\Tables\x_Transaction.sql" />
-    <Build Include="dbo\Tables\x_PurchaseItem_RequisitionOrder.sql" />
-    <Build Include="dbo\Tables\x_PurchaseItem_MW_SiteRelated.sql" />
-    <Build Include="dbo\Tables\x_PurchaseItem_MW_JobactiveJobseeker.sql" />
-    <Build Include="dbo\Tables\x_PurchaseItem_MW_JobAccessServiceUser.sql" />
-    <Build Include="dbo\Tables\x_PurchaseItem_MW_IEAJobseeker.sql" />
-    <Build Include="dbo\Tables\x_PurchaseItem_MW_DESJobseeker.sql" />
-    <Build Include="dbo\Tables\x_PurchaseItem_MW_Activity.sql" />
-    <Build Include="dbo\Tables\x_PurchaseItem.sql" />
-    <Build Include="dbo\Tables\x_Purchase_RequisitionOrder.sql" />
-    <Build Include="dbo\Tables\x_Purchase_Petty.sql" />
-    <Build Include="dbo\Tables\x_Purchase_OneOffPayment.sql" />
-    <Build Include="dbo\Tables\x_Purchase_JobAccess.sql" />
-    <Build Include="dbo\Tables\x_Purchase_ATMWithdrawalForPettyCash.sql" />
-    <Build Include="dbo\Tables\x_Purchase.sql" />
-    <Build Include="dbo\Tables\x_Invoice_MW_WCSA.sql" />
-    <Build Include="dbo\Tables\x_Invoice_MW_Jobactive.sql" />
-    <Build Include="dbo\Tables\x_Invoice_MW_JobAccess.sql" />
-    <Build Include="dbo\Tables\x_Invoice_MW_IEA.sql" />
-    <Build Include="dbo\Tables\x_Invoice_MW_DES.sql" />
-    <Build Include="dbo\Tables\x_Invoice.sql" />
-    <Build Include="dbo\Tables\x_File.sql" />
-    <Build Include="dbo\Tables\x_DeliveryLocation.sql" />
-    <Build Include="dbo\Tables\UnregisteredSupplier.sql" />
-    <Build Include="dbo\Tables\TransactionType.sql" />
-    <Build Include="dbo\Tables\TransactionState.sql" />
-    <Build Include="dbo\Tables\TransactionReleaseAudit.sql" />
-    <Build Include="dbo\Tables\TransactionEmailAudit.sql" />
-    <Build Include="dbo\Tables\Transaction.sql" />
-    <Build Include="dbo\Tables\SiteRelated_Category.sql" />
-    <Build Include="dbo\Tables\ServiceUser.sql" />
-    <Build Include="dbo\Tables\Recurring_UnregisteredSupplier_Exceptions.sql" />
-    <Build Include="dbo\Tables\PurchaseType.sql" />
-    <Build Include="dbo\Tables\PurchaseSubType.sql" />
-    <Build Include="dbo\Tables\PurchaseItemType.sql" />
-    <Build Include="dbo\Tables\PurchaseItemStateHistory.sql" />
-    <Build Include="dbo\Tables\PurchaseItemState.sql" />
-    <Build Include="dbo\Tables\PurchaseItem_RequisitionOrder.sql" />
-    <Build Include="dbo\Tables\PurchaseItem_MW_SiteRelated.sql" />
-    <Build Include="dbo\Tables\PurchaseItem_MW_JobactiveJobseeker.sql" />
-    <Build Include="dbo\Tables\PurchaseItem_MW_JobAccessServiceUser.sql" />
-    <Build Include="dbo\Tables\PurchaseItem_MW_IEAJobseeker.sql" />
-    <Build Include="dbo\Tables\PurchaseItem_MW_DESJobseeker.sql" />
-    <Build Include="dbo\Tables\PurchaseItem_MW_Activity.sql" />
-    <Build Include="dbo\Tables\PurchaseItem_KaringalTraining.sql" />
-    <Build Include="dbo\Tables\PurchaseItem_HWB_JobSeeker.sql" />
-    <Build Include="dbo\Tables\PurchaseItem_GenU_Training_Staff.sql" />
-    <Build Include="dbo\Tables\PurchaseItem_GenU_Training_Jobseeker.sql" />
-    <Build Include="dbo\Tables\PurchaseItem.sql" />
-    <Build Include="dbo\Tables\Purchase_RequisitionOrder.sql" />
-    <Build Include="dbo\Tables\Purchase_Petty.sql" />
-    <Build Include="dbo\Tables\Purchase_OneOffPayment.sql" />
-    <Build Include="dbo\Tables\Purchase_JobAccess.sql" />
-    <Build Include="dbo\Tables\Purchase_InternalTransfer_HWB.sql" />
-    <Build Include="dbo\Tables\Purchase_InternalTransfer_GenU_Training.sql" />
-    <Build Include="dbo\Tables\Purchase_InternalTransfer.sql" />
-    <Build Include="dbo\Tables\Purchase_ATMWithdrawalForPettyCash.sql" />
-    <Build Include="dbo\Tables\Purchase.sql" />
-    <Build Include="dbo\Tables\MW_WFDRegion.sql" />
-    <Build Include="dbo\Tables\MW_WFDActivity_SubCategory.sql" />
-    <Build Include="dbo\Tables\MW_WFDActivity_Category.sql" />
-    <Build Include="dbo\Tables\MW_WCSA_SubCategory.sql" />
-    <Build Include="dbo\Tables\MW_WCSA_Category.sql" />
-    <Build Include="dbo\Tables\MW_Site_Contract.sql" />
-    <Build Include="dbo\Tables\MW_Jobactive_Subcategory.sql" />
-    <Build Include="dbo\Tables\MW_Jobactive_Category.sql" />
-    <Build Include="dbo\Tables\MW_JobAccess_Category.sql" />
-    <Build Include="dbo\Tables\MW_IEA_Subcategory.sql" />
-    <Build Include="dbo\Tables\MW_IEA_Category.sql" />
-    <Build Include="dbo\Tables\MW_DES_Subcategory.sql" />
-    <Build Include="dbo\Tables\MW_DES_Category.sql" />
-    <Build Include="dbo\Tables\MW_Account_Exclusions.sql" />
-    <Build Include="dbo\Tables\MegaExpenseSummary.sql" />
-    <Build Include="dbo\Tables\Location.sql" />
-    <Build Include="dbo\Tables\LinkedBankReconciliationItemDeletion.sql" />
-    <Build Include="dbo\Tables\LinkedBankReconciliationItem.sql" />
-    <Build Include="dbo\Tables\InvoiceType.sql" />
-    <Build Include="dbo\Tables\InvoiceStateHistory.sql" />
-    <Build Include="dbo\Tables\InvoiceState.sql" />
-    <Build Include="dbo\Tables\Invoice_MW_WCSA.sql" />
-    <Build Include="dbo\Tables\Invoice_MW_Jobactive.sql" />
-    <Build Include="dbo\Tables\Invoice_MW_JobAccess.sql" />
-    <Build Include="dbo\Tables\Invoice_MW_IEA.sql" />
-    <Build Include="dbo\Tables\Invoice_MW_DES.sql" />
-    <Build Include="dbo\Tables\Invoice.sql" />
-    <Build Include="dbo\Tables\InternanlTransfer_SubsidisedDepartments.sql" />
-    <Build Include="dbo\Tables\InternalTransfer_SubsidisedCourses.sql" />
-    <Build Include="dbo\Tables\Internal_Transfer_Income_Recipient_Location.sql" />
-    <Build Include="dbo\Tables\Internal_Transfer_Income_Recipient.sql" />
-    <Build Include="dbo\Tables\HWB_Specialist_Type.sql" />
-    <Build Include="dbo\Tables\HWB_Session_Type.sql" />
-    <Build Include="dbo\Tables\HWB_Service_Delivered.sql" />
-    <Build Include="dbo\Tables\HWB_Qualified_Staff_Title.sql" />
-    <Build Include="dbo\Tables\HWB_Program_Stream_Expense_Natural_Code.sql" />
-    <Build Include="dbo\Tables\HWB_Program.sql" />
-    <Build Include="dbo\Tables\HWB_Expense.sql" />
-    <Build Include="dbo\Tables\GenUTraining_Program_Expense_Natural_Code.sql" />
-    <Build Include="dbo\Tables\GenUTraining_Program.sql" />
-    <Build Include="dbo\Tables\FileType.sql" />
-    <Build Include="dbo\Tables\File.sql" />
-    <Build Include="dbo\Tables\ErrorType.sql" />
-    <Build Include="dbo\Tables\Error.sql" />
-    <Build Include="dbo\Tables\DeliveryLocation.sql" />
-    <Build Include="dbo\Tables\CommentLog.sql" />
-    <Build Include="dbo\Tables\Checked_EFTAccountNumbersWithMultipleABNs.sql" />
-    <Build Include="dbo\Tables\BusinessUnit.sql" />
-    <Build Include="dbo\Tables\ActionLog.sql" />
-    <Build Include="supplier\Tables\Attachment.sql" />
-    <Build Include="supplier\Tables\CommentLog.sql" />
-    <Build Include="supplier\Tables\WorkflowStateHistory.sql" />
-    <Build Include="supplier\Tables\NewRegisteredSupplier.sql" />
-    <Build Include="supplier\Tables\WorkflowState.sql" />
-    <Build Include="snapshot\Tables\TransactionLineItemWorkflow.sql" />
-    <Build Include="menus\Tables\SiteManager.sql" />
-    <Build Include="esr\Tables\Site.sql" />
-    <Build Include="erp\Tables\ActivitySiteCodeACL.sql" />
-    <Build Include="erp\Tables\SupplierInvoice.sql" />
-    <Build Include="erp\Tables\ActivityRegionCodeACL.sql" />
-    <Build Include="erp\Tables\ChartOfAccountExpense.sql" />
-    <Build Include="erp\Tables\ChartOfAccount.sql" />
-    <Build Include="erp\Tables\ProfitCenterMapping.sql" />
-    <Build Include="erp\Tables\PurchaseOrderSplit.sql" />
-    <Build Include="erp\Tables\Validation_TechOne.sql" />
-    <Build Include="erp\Tables\PaymentMethodInformation.sql" />
-    <Build Include="erp\Tables\Material.sql" />
-    <Build Include="erp\Tables\PurchaseOrderLine.sql" />
-    <Build Include="erp\Tables\Mask_TechOne.sql" />
-    <Build Include="erp\Tables\CostCenter.sql" />
-    <Build Include="erp\Tables\CompanyCode.sql" />
-    <Build Include="erp\Tables\SubAccount_TechOne.sql" />
-    <Build Include="erp\Tables\PurchaseOrder.sql" />
-    <Build Include="erp\Tables\NaturalAccount_TechOne.sql" />
-    <Build Include="erp\Tables\Location_TechOne.sql" />
-    <Build Include="erp\Tables\CostCode_TechOne.sql" />
-    <Build Include="erp\Tables\BusinessUnit_TechOne.sql" />
-    <Build Include="erp\Tables\Organisation_TechOne.sql" />
-    <Build Include="erp\Tables\Employee.sql" />
-    <Build Include="erp\Tables\Purchase.sql" />
-    <Build Include="erp\Tables\ProfitCenter.sql" />
-    <Build Include="erp\Tables\Supplier.sql" />
-    <Build Include="erp\Tables\F1SyparCtl.sql" />
-    <Build Include="erp\Tables\MWInvoice.sql" />
-    <Build Include="erp\Tables\CostCentreMapping.sql" />
-    <Build Include="erp\Tables\GeneralLedgerMapping.sql" />
-    <Build Include="erp\Tables\BankReconciliationStatement.sql" />
-    <Build Include="erp\Tables\GeneralLedgerCode.sql" />
-    <Build Include="erp\Tables\Activity.sql" />
-    <Build Include="erp\Tables\BankReconciliationStatementDeletion.sql" />
-    <Build Include="erp\Tables\NatAccount_TechOne.sql" />
-    <Build Include="dbo\Views\vwTransactionWithPaymentAccount.sql" />
-    <Build Include="dbo\Views\vwTransactionPurchaseItemsWithPaymentAccount.sql" />
-    <Build Include="dbo\Views\vwTransactionPurchaseItemsWithMWJobseekerRelated.sql" />
-    <Build Include="dbo\Views\vwTransactionPurchaseItems.sql" />
-    <Build Include="dbo\Views\vwTransactionLineItemWorkflow.sql" />
-    <Build Include="dbo\Views\vwTransactionAll.sql" />
-    <Build Include="dbo\Views\vwPurchaseItemsSentToTechOne.sql" />
-    <Build Include="dbo\Views\vwHWBJobSeekerAttendanceHistory.sql" />
-    <Build Include="Security\db_executor.sql" />
-    <Build Include="dbo\Functions\fnGetRecreateForeignKeySql.sql" />
-    <Build Include="dbo\Functions\fnGetDropForeignKeys.sql" />
-    <Build Include="dbo\Stored Procedures\SqlQueryNotificationStoredProcedure-f2bcd8c6-cd40-499c-84bd-d06d9b05b893.sql" />
-    <Build Include="dbo\Stored Procedures\SqlQueryNotificationStoredProcedure-56c9b9e1-e801-414b-8a3c-1bba5028e4b1.sql" />
-    <Build Include="dbo\Stored Procedures\spLinkedBankReconciliationItemDeleteCancelledTransactions.sql" />
-    <Build Include="dbo\Stored Procedures\spImportMegaServiceUsers.sql" />
-    <Build Include="dbo\Stored Procedures\spDeleteTransaction.sql" />
-    <Build Include="dbo\Stored Procedures\spAgentJobEntryPoint.sql" />
-    <Build Include="snapshot\Stored Procedures\spTransactionLineItemWorkflowRefresh.sql" />
-    <Build Include="menus\Stored Procedures\spSiteManagerRefresh.sql" />
-    <Build Include="esr\Stored Procedures\spSiteRefresh.sql" />
-    <Build Include="erp\Stored Procedures\spMaterialRefreshExternal.sql" />
-    <Build Include="erp\Stored Procedures\spGeneralLedgerCodeRefreshExternal.sql" />
-    <Build Include="erp\Stored Procedures\spCostCenterRefreshExternal.sql" />
-    <Build Include="erp\Stored Procedures\spBankReconciliationStatementRefreshExternal.sql" />
-    <Build Include="erp\Stored Procedures\spMappingRefresh.sql" />
-    <Build Include="erp\Stored Procedures\spProfitCenterRefreshExternal.sql" />
-    <Build Include="erp\Stored Procedures\spCompanyCodeRefreshExternal.sql" />
-    <Build Include="erp\Stored Procedures\spSupplierRefreshExternal.sql" />
-    <Build Include="erp\Stored Procedures\spPaymentMethodInformationRefresh.sql" />
-    <Build Include="erp\Stored Procedures\spMWInvoiceRefreshExternal.sql" />
-    <Build Include="erp\Stored Procedures\spChartOfAccountsRefreshExternal.sql" />
-    <Build Include="erp\Stored Procedures\spSupplierInvoiceRefreshExternal.sql" />
-    <Build Include="erp\Stored Procedures\spBankReconciliationStatementDeleteRefundedItems.sql" />
-    <Build Include="Security\test.sql" />
-    <Build Include="Security\supplier.sql" />
-    <Build Include="Security\snapshot.sql" />
-    <Build Include="Security\menus.sql" />
-    <Build Include="Security\esr.sql" />
-    <Build Include="Security\erp.sql" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\GenU.Menus.Database\GenU.Menus.Database.sqlproj">
       <Name>GenU.Menus.Database</Name>
       <Project>{949c5372-892d-4984-b83b-2dcb1802a028}</Project>
@@ -456,11 +259,10 @@
     </SqlCmdVariable>
   </ItemGroup>
   <ItemGroup>
-    <ArtifactReference Include="$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\160\SqlSchemas\master.dacpac">
-      <HintPath>$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\160\SqlSchemas\master.dacpac</HintPath>
+    <PackageReference Include="Microsoft.SqlServer.Dacpacs.Master" Version="160.2.1">
       <SuppressMissingDependenciesErrors>False</SuppressMissingDependenciesErrors>
       <DatabaseVariableLiteralValue>master</DatabaseVariableLiteralValue>
-    </ArtifactReference>
+    </PackageReference>
   </ItemGroup>
   <Target Name="RunRegeneratePreDeploymentScript" BeforeTargets="BeforeBuild">
     <Exec Command="PowerShell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)Regenerate-PreDeployment.ps1&quot;" />

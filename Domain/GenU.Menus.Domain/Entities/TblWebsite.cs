@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace GenU.Menus.Domain
 {
     // tblWebsites
-    public class TblWebsite
+    public partial class TblWebsite
     {
         public int WebSiteId { get; set; } // WebSiteID (Primary key)
         public string Title { get; set; } // Title (length: 50)
@@ -35,7 +35,10 @@ namespace GenU.Menus.Domain
             OrgId = 100;
             TblUserAccessTypesAcls = new List<TblUserAccessTypesAcl>();
             TblUserWebsiteAcls = new List<TblUserWebsiteAcl>();
+            InitializePartial();
         }
+
+        partial void InitializePartial();
     }
 
 }

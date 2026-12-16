@@ -18,6 +18,7 @@ namespace GenU.Menus.Domain
     // This is not a commercial licence, therefore only a few tables/views/stored procedures are generated.
     // ****************************************************************************************************
 
+    #nullable enable annotations
     public class MenusDbContext : DbContext, IMenusDbContext
     {
         public MenusDbContext()
@@ -25,6 +26,11 @@ namespace GenU.Menus.Domain
         }
 
         public MenusDbContext(DbContextOptions<MenusDbContext> options)
+            : base(options)
+        {
+        }
+
+        protected MenusDbContext(DbContextOptions options)
             : base(options)
         {
         }
@@ -49,7 +55,7 @@ namespace GenU.Menus.Domain
         {
             if (!optionsBuilder.IsConfigured)
             {
-                optionsBuilder.UseSqlServer(@"Data Source=localhost;Initial Catalog=Menus_KIPS;Integrated Security=True;MultipleActiveResultSets=True;Encrypt=false;TrustServerCertificate=true");
+                optionsBuilder.UseSqlServer(@"Data Source=localhost;Initial Catalog=KIPS_Menus;Integrated Security=True;MultipleActiveResultSets=True;Encrypt=false;TrustServerCertificate=true");
             }
         }
 
@@ -86,5 +92,6 @@ namespace GenU.Menus.Domain
         }
 
     }
+    #nullable restore
 }
 // </auto-generated>

@@ -13,7 +13,7 @@ namespace GenU.Menus.Domain
     // ****************************************************************************************************
 
     // MSchange_tracking_history
-    public class MSchangeTrackingHistory
+    public partial class MSchangeTrackingHistory
     {
         public string InternalTableName { get; set; } // internal_table_name (Primary key) (length: 128)
         public string TableName { get; set; } // table_name (Primary key) (length: 128)
@@ -22,6 +22,13 @@ namespace GenU.Menus.Domain
         public long RowsCleanedUp { get; set; } // rows_cleaned_up (Primary key)
         public long CleanupVersion { get; set; } // cleanup_version (Primary key)
         public string Comments { get; set; } // comments
+
+        public MSchangeTrackingHistory()
+        {
+            InitializePartial();
+        }
+
+        partial void InitializePartial();
     }
 
 }

@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace GenU.Menus.Domain
 {
     // tblUserAccessTypesACL
-    public class TblUserAccessTypesAcl
+    public partial class TblUserAccessTypesAcl
     {
         public int UserId { get; set; } // UserID (Primary key)
         public int AccessTypeId { get; set; } // AccessTypeID (Primary key)
@@ -26,6 +26,13 @@ namespace GenU.Menus.Domain
         /// Parent TblWebsite pointed by [tblUserAccessTypesACL].([WebsiteId]) (FK_tblUserAccessTypesACL_tblWebsites)
         /// </summary>
         public TblWebsite TblWebsite { get; set; } // FK_tblUserAccessTypesACL_tblWebsites
+
+        public TblUserAccessTypesAcl()
+        {
+            InitializePartial();
+        }
+
+        partial void InitializePartial();
     }
 
 }

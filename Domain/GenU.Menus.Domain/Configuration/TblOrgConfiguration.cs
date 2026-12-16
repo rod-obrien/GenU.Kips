@@ -21,7 +21,7 @@ namespace GenU.Menus.Domain
             builder.Property(x => x.EmploymentServicesName).HasColumnName(@"EmploymentServicesName").HasColumnType("varchar(100)").IsRequired(false).IsUnicode(false).HasMaxLength(100);
             builder.Property(x => x.OrgShortName).HasColumnName(@"OrgShortName").HasColumnType("varchar(10)").IsRequired(false).IsUnicode(false).HasMaxLength(10);
 
-            builder.HasIndex(x => x.OrgId).HasDatabaseName("idx_OrgID_OrgName");
+            builder.HasIndex(x => x.OrgId).HasDatabaseName("idx_OrgID_OrgName").IncludeProperties("OrgName");
             builder.HasIndex(x => x.OrgName).HasDatabaseName("idx_OrgName");
         }
     }

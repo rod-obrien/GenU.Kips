@@ -18,23 +18,24 @@ namespace GenU.Menus.Domain
     // This is not a commercial licence, therefore only a few tables/views/stored procedures are generated.
     // ****************************************************************************************************
 
+    #nullable enable annotations
     public class FakeMenusDbContext : IMenusDbContext
     {
-        public DbSet<MSchangeTrackingHistory> MSchangeTrackingHistories { get; set; } // MSchange_tracking_history
-        public DbSet<TblAccessType> TblAccessTypes { get; set; } // tblAccessTypes
-        public DbSet<TblBranch> TblBranches { get; set; } // tblBranches
-        public DbSet<TblOrg> TblOrgs { get; set; } // tblOrgs
-        public DbSet<TblSite> TblSites { get; set; } // tblSites
-        public DbSet<TblSiteCode> TblSiteCodes { get; set; } // tblSiteCodes
-        public DbSet<TblSiteCodeBranchAcl> TblSiteCodeBranchAcls { get; set; } // tblSiteCodeBranchACL
-        public DbSet<TblSiteCodeManagerAcl> TblSiteCodeManagerAcls { get; set; } // tblSiteCodeManagerACL
-        public DbSet<TblSiteSiteCodeAcl> TblSiteSiteCodeAcls { get; set; } // tblSiteSiteCodeACL
-        public DbSet<TblUser> TblUsers { get; set; } // tblUsers
-        public DbSet<TblUserAccessTypesAcl> TblUserAccessTypesAcls { get; set; } // tblUserAccessTypesACL
-        public DbSet<TblUserDivisionBranchAcl> TblUserDivisionBranchAcls { get; set; } // tblUserDivisionBranchACL
-        public DbSet<TblUserSiteAcl> TblUserSiteAcls { get; set; } // tblUserSiteACL
-        public DbSet<TblUserWebsiteAcl> TblUserWebsiteAcls { get; set; } // tblUserWebsiteACL
-        public DbSet<TblWebsite> TblWebsites { get; set; } // tblWebsites
+        public DbSet<MSchangeTrackingHistory> MSchangeTrackingHistories { get; set; } = null!; // MSchange_tracking_history
+        public DbSet<TblAccessType> TblAccessTypes { get; set; } = null!; // tblAccessTypes
+        public DbSet<TblBranch> TblBranches { get; set; } = null!; // tblBranches
+        public DbSet<TblOrg> TblOrgs { get; set; } = null!; // tblOrgs
+        public DbSet<TblSite> TblSites { get; set; } = null!; // tblSites
+        public DbSet<TblSiteCode> TblSiteCodes { get; set; } = null!; // tblSiteCodes
+        public DbSet<TblSiteCodeBranchAcl> TblSiteCodeBranchAcls { get; set; } = null!; // tblSiteCodeBranchACL
+        public DbSet<TblSiteCodeManagerAcl> TblSiteCodeManagerAcls { get; set; } = null!; // tblSiteCodeManagerACL
+        public DbSet<TblSiteSiteCodeAcl> TblSiteSiteCodeAcls { get; set; } = null!; // tblSiteSiteCodeACL
+        public DbSet<TblUser> TblUsers { get; set; } = null!; // tblUsers
+        public DbSet<TblUserAccessTypesAcl> TblUserAccessTypesAcls { get; set; } = null!; // tblUserAccessTypesACL
+        public DbSet<TblUserDivisionBranchAcl> TblUserDivisionBranchAcls { get; set; } = null!; // tblUserDivisionBranchACL
+        public DbSet<TblUserSiteAcl> TblUserSiteAcls { get; set; } = null!; // tblUserSiteACL
+        public DbSet<TblUserWebsiteAcl> TblUserWebsiteAcls { get; set; } = null!; // tblUserWebsiteACL
+        public DbSet<TblWebsite> TblWebsites { get; set; } = null!; // tblWebsites
 
         public FakeMenusDbContext()
         {
@@ -98,7 +99,7 @@ namespace GenU.Menus.Domain
             throw new NotImplementedException();
         }
 
-        public override string ToString()
+        public override string? ToString()
         {
             throw new NotImplementedException();
         }
@@ -176,32 +177,32 @@ namespace GenU.Menus.Domain
             throw new NotImplementedException();
         }
 
-        public virtual TEntity Find<TEntity>(params object[] keyValues) where TEntity : class
+        public virtual TEntity? Find<TEntity>(params object?[]? keyValues) where TEntity : class
         {
             throw new NotImplementedException();
         }
 
-        public virtual ValueTask<TEntity> FindAsync<TEntity>(object[] keyValues, CancellationToken cancellationToken) where TEntity : class
+        public virtual ValueTask<TEntity?> FindAsync<TEntity>(object?[]? keyValues, CancellationToken cancellationToken) where TEntity : class
         {
             throw new NotImplementedException();
         }
 
-        public virtual ValueTask<TEntity> FindAsync<TEntity>(params object[] keyValues) where TEntity : class
+        public virtual ValueTask<TEntity?> FindAsync<TEntity>(params object?[]? keyValues) where TEntity : class
         {
             throw new NotImplementedException();
         }
 
-        public virtual ValueTask<object> FindAsync(Type entityType, object[] keyValues, CancellationToken cancellationToken)
+        public virtual ValueTask<object?> FindAsync(Type entityType, object?[]? keyValues, CancellationToken cancellationToken)
         {
             throw new NotImplementedException();
         }
 
-        public virtual ValueTask<object> FindAsync(Type entityType, params object[] keyValues)
+        public virtual ValueTask<object?> FindAsync(Type entityType, params object?[]? keyValues)
         {
             throw new NotImplementedException();
         }
 
-        public virtual object Find(Type entityType, params object[] keyValues)
+        public virtual object? Find(Type entityType, params object?[]? keyValues)
         {
             throw new NotImplementedException();
         }
@@ -252,5 +253,6 @@ namespace GenU.Menus.Domain
         }
 
     }
+    #nullable restore
 }
 // </auto-generated>
