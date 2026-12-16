@@ -26,7 +26,7 @@ public abstract class TransactionalDatabaseTest<TContext> : IAsyncLifetime
     {
         var environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")
             ?? Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT")
-            ?? "Development";
+            ?? "Integration";
 
         Configuration = new ConfigurationBuilder()
             .SetBasePath(AppContext.BaseDirectory)

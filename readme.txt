@@ -36,9 +36,23 @@ SQL database projects
 - Visual Studio 2022 requires SQL Server Data Tools, SDK-style (preview), to
   open these projects. devops\localdb\BuildAndDeployDb.ps1 restores the SQL
   project dependencies before running MSBuild.
-- A Debug build of the Blazor project can invoke the local database deployment
-  script. Building the SQL projects alone does not deploy them.
-- Local deployment can remove database objects not present in the projects.
+- A Local Debug build of the Blazor project builds and deploys changed SQL
+  projects. An unset build environment is treated as Local. Set
+  ASPNETCORE_ENVIRONMENT (or DOTNET_ENVIRONMENT) to Integration, Test or
+  Production to skip local deployment. Release builds do not run it.
+- The script checks SQL, project and related build files and includes database
+  targets in its cache. KIPS also checks its referenced database projects.
+  It does not detect changes made directly to an existing database.
+- Local deployment can remove database objects not present in the projects and
+  permits changes that may cause data loss. Building SQL projects alone does
+  not deploy them.
+
+Application environments
+- The Local launch profiles use appsettings.Local.json. Integration tests and
+  the Playwright test server default to Integration.
+- Integration, Test and Production currently use copies of the Local settings,
+  including local database targets; they are placeholders, not isolated
+  environments. Replace them before deployment through Azure DevOps.
 
 Domain generation
 - The Reverse POCO v3.14 templates target EF Core 10, the latest version
@@ -50,7 +64,7 @@ Domain generation
 
 Service integration tests
 - Tests use the application's appsettings files and environment overrides. The
-  environment defaults to Development when not explicitly configured.
+  environment defaults to Integration when not explicitly configured.
 - Use TransactionalDatabaseTest for EF Core contexts so each test rolls back
   its transaction. Do not deploy schemas or reset the application's databases.
 - Rollback does not undo every external side effect or restore identity counters.

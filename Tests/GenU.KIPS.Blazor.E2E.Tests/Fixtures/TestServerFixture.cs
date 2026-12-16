@@ -86,12 +86,14 @@ namespace GenU.KIPS.Blazor.E2E.Tests.Fixtures
             var startInfo = new ProcessStartInfo
             {
                 FileName = "dotnet",
-                Arguments = $"run --project \"{projectPath}\" --urls \"{BaseUrl}\"",
+                Arguments = $"run --project \"{projectPath}\" --no-launch-profile --urls \"{BaseUrl}\"",
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
                 UseShellExecute = false,
                 CreateNoWindow = true
             };
+            startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Integration";
+            startInfo.Environment["DOTNET_ENVIRONMENT"] = "Integration";
 
             var process = Process.Start(startInfo);
 

@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\GenU.KIPS.Blazor\GenU.KIPS.Blazor.csproj" />
+    <ProjectReference Include="..\..\GenU.KIPS.Blazor\GenU.KIPS.Blazor.csproj" AdditionalProperties="SkipLocalDatabaseDeployment=true" />
   </ItemGroup>
 
   <ItemGroup>

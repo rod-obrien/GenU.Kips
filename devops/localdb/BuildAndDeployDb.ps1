@@ -14,8 +14,6 @@ function Get-ConnectionDetails {
 
     $json = Get-Content $AppSettingsPath -Raw | ConvertFrom-Json
     $connStr = $json.Databases.$DatabaseName.ConnectionString
-    Write-Host "Connection String: $connStr"
-
     # Parse connection string into key/value pairs
     $pairs = $connStr -split ';' | Where-Object { $_ -match '=' }
     $dict = @{}
@@ -33,9 +31,17 @@ function Get-ConnectionDetails {
 # Get environment
 $envName = $env:ASPNETCORE_ENVIRONMENT
 if ([string]::IsNullOrEmpty($envName)) {
-    $envName = "Development"
+    $envName = $env:DOTNET_ENVIRONMENT
+}
+if ([string]::IsNullOrEmpty($envName)) {
+    $envName = "Local"
 }
 Write-Host "Environment: $envName"
+
+if ($envName -ne "Local") {
+    Write-Host "Skipping local database deployment outside the Local environment."
+    return
+}
 
 # Build path to appsettings
 $appSettingsPath = Join-Path $WebsitePath "appsettings.$envName.json"
@@ -79,40 +85,45 @@ $databaseProjects = @(
 )
 
 foreach ($db in $databaseProjects) {
-    Write-Host "Build $($db.projectName) Database..." -ForegroundColor Green
-
-    # Build project path
-    $dBProjectPath = $db.projectPath
-    if (!(Test-Path $dBProjectPath)) {
-        Write-Error "Could not find project file at $dBProjectPath"
+    if (!(Test-Path $db.projectPath)) {
+        Write-Error "Could not find project file at $($db.projectPath)"
         exit 1
     }
 
-    # Extract values
     $conn = Get-ConnectionDetails -AppSettingsPath $appSettingsPath -DatabaseName $db.projectName
-    $TargetServer = $conn.Server
-    $TargetDatabase = $conn.Name
+    if ([string]::IsNullOrWhiteSpace($conn.Server) -or
+        $conn.Server -notmatch '^(localhost|\(local\))(\\[^\\,;\s]+)?(,\d+)?$') {
+        Write-Error "Database $($db.projectName) must use a local SQL Server instance."
+        exit 1
+    }
+    if ([string]::IsNullOrWhiteSpace($conn.Name)) {
+        Write-Error "Database $($db.projectName) has no target database configured."
+        exit 1
+    }
+    $db.connection = $conn
+}
 
+foreach ($db in $databaseProjects) {
+    Write-Host "Checking $($db.projectName) Database..." -ForegroundColor Green
+
+    $dBProjectPath = $db.projectPath
+    $TargetServer = $db.connection.Server
+    $TargetDatabase = $db.connection.Name
     Write-Host "Using target server: $TargetServer"
     Write-Host "Using target database: $TargetDatabase"
-    Write-Host "Database project path: $dBProjectPath"
 
-    if ([string]::IsNullOrEmpty($TargetServer) -or 
-        (-not ($TargetServer.StartsWith("localhost")) -and -not ($TargetServer.StartsWith("(local)")))) {
-        Write-Host "Skipping - TargetServer does not start with 'localhost' or '(local)', or is empty."
-        continue
-    }
-    if ([string]::IsNullOrEmpty($TargetDatabase)) {
-        Write-Host "Skipping - TargetDatabase is not $($db.projectName)_Local or is empty."
-        continue
-    }
-
-    # Compute hash of .sql files
-    $tempHash = Get-ChildItem -Recurse -Include *.sql -Path (Split-Path $dBProjectPath) -File |
-        Where-Object { $_.FullName -notmatch '\\(bin|obj)\\' } |
+    # KIPS references all the other database projects.
+    $hashPath = if ($db.projectName -eq "KIPS") { $DbPath } else { Split-Path $dBProjectPath }
+    $fileHashes = Get-ChildItem -Recurse -Path $hashPath -File |
+        Where-Object {
+            $_.FullName -notmatch '\\(bin|obj)\\' -and
+            $_.Extension -in @('.sql', '.sqlproj', '.refactorlog', '.props', '.targets')
+        } |
+        Sort-Object FullName |
         Get-FileHash -Algorithm SHA256 |
-        ForEach-Object { $_.Hash } |
-        Out-String
+        ForEach-Object { "$($_.Path):$($_.Hash)" }
+    $scriptHash = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash
+    $tempHash = (@($TargetServer, $TargetDatabase, $Configuration, $MsBuildTargets, $scriptHash) + @($fileHashes)) -join "`n"
 
     # Compare hash
     $LastHashFile = Join-Path $PSScriptRoot ".lastBuildHash-$($db.projectName)"
@@ -129,15 +140,14 @@ foreach ($db in $databaseProjects) {
     if ($DropAndCreate -or $hashChanged) {
         Write-Host "Changes detected in database project - building and deploying..."
 
-        # Wrap any semicolon-containing values (like connection strings) in quotes
         $connectionString = "Data Source=$TargetServer;Integrated Security=True;Pooling=False;Encrypt=False"
         $escapedConnectionString = "`"$connectionString`""
-        Write-Host "Connection String: $escapedConnectionString"
 
         $arguments = @(
             "`"$dBProjectPath`""
             "/restore"
             "/t:$MsBuildTargets"
+            "/p:Configuration=$Configuration"
             "/p:UpdateDatabase=true"
             "/p:TargetConnectionString=$escapedConnectionString"
             "/p:TargetDatabase=$TargetDatabase"
@@ -172,4 +182,4 @@ foreach ($db in $databaseProjects) {
 
 #--------------------------------------------------------------------------------------------------
 
-Write-Host "DACPAC deployed successfully."
+Write-Host "Local database deployment checks completed."
