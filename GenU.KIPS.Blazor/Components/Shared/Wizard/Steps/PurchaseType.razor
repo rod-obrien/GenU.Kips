@@ -1,0 +1,18 @@
+﻿@rendermode InteractiveServer
+
+<h4>Purchase Type</h4>
+
+<div class="mb-2">
+    @foreach (var t in TransactionTypes)
+    {
+        <div class="form-check modern-radio">
+            <input class="form-check-input"
+                   type="radio"
+                   id="@t"
+                   name="transactionType"
+                   checked="@(WizardState?.Transaction?.TransactionTypeEnum == t)"
+                   @onchange="() => OnSelected(t)" />
+            <label class="form-check-label" for="@t">@GetLabel(t)</label>
+        </div>
+    }
+</div>

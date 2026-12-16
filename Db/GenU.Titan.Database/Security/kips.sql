@@ -1,0 +1,3 @@
+﻿CREATE SCHEMA [kips]
+    AUTHORIZATION [dbo];
+

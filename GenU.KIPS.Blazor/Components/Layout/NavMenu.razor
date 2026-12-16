@@ -1,0 +1,86 @@
+﻿<nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container-fluid">
+        <!-- Logo/Brand -->
+        <a class="navbar-brand" href="#">
+            <img src="/images/logos/genu_header_logo.png" alt="Logo">
+        </a>
+        <!-- Navbar toggler for mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Navbar links -->
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Transaction/Wizard/Purchase">Create Purchase</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/InternalTransfer/Create">Internal Transfer</a>
+                </li>
+                <!-- Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="/Reports" id="browseDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Reports
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="browseDropdown">
+                        <li><a class="dropdown-item" href="/Reports/AllAdminApprovals">All Admin Approvals</a></li>
+                        <li><a class="dropdown-item" href="/Reports/AllOverdueApprovals">All Overdue Approvals</a></li>
+                        <li><a class="dropdown-item" href="/Reports/AllTransactions">All Transactions</a></li>
+                        <li><a class="dropdown-item" href="/Reports/AllTransactionsWorkflowInsights">All Transactions Workflow Insights</a></li>
+                        <li><a class="dropdown-item" href="/Reports/MyDelegationApprovals">My Delegation Approvals</a></li>
+                        <li><a class="dropdown-item" href="/Reports/MyDelegationRejections">My Delegation Rejections</a></li>
+                        <li><a class="dropdown-item" href="/Reports/MyTransactions">My Transactions</a></li>
+                        <li><a class="dropdown-item" href="/Reports/MyPendingReconciliations">My Pending Reconciliations</a></li>
+                        <li><a class="dropdown-item" href="/Reports/AllPendingReconciliations">All Pending Reconciliations</a></li>
+                        <li><a class="dropdown-item" href="/Reports/OutstandingBankTransactionItems">Outstanding Bank Transaction Items</a></li>
+                        <li><a class="dropdown-item" href="/Reports/ErrorReport">Error Report</a></li>
+                    </ul>
+                </li>
+                <!-- Dropdown -->
+                @if (CurrentUser?.HasAdminRole == true)
+                {
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="/Admin" id="browseDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Admin
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="browseDropdown">
+                            <li><a class="dropdown-item" href="/Admin/BusinessUnits">Business Units</a></li>
+                            <li><a class="dropdown-item" href="/Admin/Locations">Locations</a></li>
+                            <li><a class="dropdown-item" href="/Admin/Categories">Categories</a></li>
+                        </ul>
+                    </li>
+                }
+                <li class="nav-item">
+                    <a class="nav-link" href="/Payments">Payments</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="welcomeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Welcome Rod
+                    </a>
+                    <div class="dropdown-menu p-3" aria-labelledby="welcomeDropdown">
+                        <div class="card w-100">
+                            <div class="card-body">
+                                <h5 class="card-title mb-2">Your Delegation Limits</h5>
+                                <hr class="mt-0 mb-2" />
+                                <p class="card-text mb-2 fs-6">
+                                    You do not have any delegation limits defined.
+                                </p>
+                                <a href="#" class="card-link mb-2 fs-6">View MatchWorks Delegations</a>
+                                <p class="card-text mt-2 fs-7">
+                                    Delegations are defined by the Delegations of Authority Policy. To request a delegation change, please contact the Karingal Finance department or MatchWorks Head Office. A Service desk ticket must then be logged. To request a modification to the structure of the DoA policy, please contact the Karingal Finance department.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Right-aligned search and button -->
+            <div class="d-flex align-items-center navbar-search">
+                <label class="me-2" for="kipsIdInput">KIPS ID</label>
+                <input type="text" class="form-control" placeholder="KIPS ID" aria-label="KIPS ID" @bind-value="kipsID" />
+                <button class="btn btn-outline-light ms-1" @onclick="OnKipsIdSubmit">GO</button>
+            </div>
+        </div>
+    </div>
+</nav>

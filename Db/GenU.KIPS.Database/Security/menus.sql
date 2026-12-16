@@ -1,0 +1,3 @@
+﻿CREATE SCHEMA [menus]
+    AUTHORIZATION [dbo];
+

@@ -1,0 +1,28 @@
+﻿CREATE TABLE [dbo].[x_Invoice_MW_Jobactive] (
+    [InvoiceID]              BIGINT        NOT NULL,
+    [JobseekerID]            BIGINT        NULL,
+    [SiteCode]               VARCHAR (5)   NULL,
+    [CategoryID]             BIGINT        NULL,
+    [ContractID]             VARCHAR (10)  NULL,
+    [ContractSequenceNumber] INT           NULL,
+    [BulkPurchase]           BIT           NULL,
+    [ActivityID]             BIGINT        NULL,
+    [VacancyReferralID]      BIGINT        NULL,
+    [EmployerID]             BIGINT        NULL,
+    [SessionType]            VARCHAR (4)   NULL,
+    [SpecialistType]         VARCHAR (4)   NULL,
+    [DurationMinutes]        INT           NULL,
+    [DateOfService]          DATE          NULL,
+    [QualifiedStaffTitle]    VARCHAR (50)  NULL,
+    [QualifiedGivenName]     VARCHAR (50)  NULL,
+    [QualifiedStaffSurname]  VARCHAR (50)  NULL,
+    [QualificationType]      VARCHAR (50)  NULL,
+    [AppointmentStatus]      VARCHAR (4)   NULL,
+    [AppointmentDate]        DATE          NULL,
+    [WorkTrialStartDate]     DATE          NULL,
+    [WorkTrialEndDate]       DATE          NULL,
+    [NumberOfItemsPurchased] INT           NULL,
+    [Specialisation]         VARCHAR (5)   NULL,
+    [xTimestamp]             DATETIME2 (7) NOT NULL
+);
+

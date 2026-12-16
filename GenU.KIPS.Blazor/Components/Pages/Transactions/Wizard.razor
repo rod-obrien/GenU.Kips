@@ -1,0 +1,62 @@
+﻿@rendermode InteractiveServer
+@page "/Transaction/Wizard/{WorkflowName}"
+
+<h3>Submit A New Purchase</h3>
+
+<div class="alert alert-info" role="alert">
+    KIPS uses a form wizard to guide you through the creation process. As you complete each control, the next will then appear until finally you will see a submit button.
+    If you cannot see the submit button, it means you still have some information to complete in the most recently displayed control.
+</div>
+
+<div class="wizard-flex-container">
+    <div class="wizard-main">
+        <div class="wizard-steps">
+            @if (StepTypes.Count > 0)
+            {
+                @((RenderFragment)(builder =>
+                {
+                    var componentType = StepTypes[CurrentStepIndex];
+                    builder.OpenComponent(0, componentType);
+                    builder.AddComponentReferenceCapture(1, inst => RegisterStepInstance(CurrentStepIndex, inst));
+                    builder.CloseComponent();
+                }))
+            }
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-secondary" @onclick="PreviousStep" disabled="@IsFirstStep">Back</button>
+            <button class="btn btn-primary" @onclick="NextStep" disabled="@IsLastStep">Next</button>
+        </div>
+    </div>
+    <div class="wizard-summary-panel">
+        <h5 class="mb-3">Summary</h5>
+        <ul class="flex-column">
+            @if (AnyCompleted)
+            {
+                @for (int i = 0; i < StepTypes.Count; i++)
+                {
+                    var instance = StepInstances.TryGetValue(i, out var s) ? s : null;
+                    var isCurrent = i == CurrentStepIndex;
+                    var isCompleted = instance?.IsCompleted == true && i < CurrentStepIndex;
+
+                    if (isCompleted)
+                    {
+                        var stepIndex = i;
+                        <li class="@(isCurrent ? "active" : "")"
+                            style="cursor:pointer;"
+                            @onclick="() => GoToStep(stepIndex)">
+                            <div class="badge @GetBadgeClass(isCurrent, isCompleted)">
+                                @(instance?.Title ?? $"Step {i + 1}")
+                            </div>
+                            <div class="ms-2 text-muted">@instance?.Summary</div>
+                        </li>
+                    }
+                }
+            }
+            else
+            {
+                <li>No steps completed</li>
+            }
+        </ul>
+    </div>
+</div>

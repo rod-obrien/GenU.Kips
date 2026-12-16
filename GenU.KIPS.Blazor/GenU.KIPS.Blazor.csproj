@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+	<TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+	<PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="11.0.1" />
+	<PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+	<PackageReference Include="Microsoft.Identity.Web" Version="4.19.0" />
+	<PackageReference Include="Microsoft.Identity.Web.UI" Version="4.19.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\GenU.KIPS.Domain\GenU.KIPS.Domain.csproj" />
+    <ProjectReference Include="..\Domain\GenU.Menus.Domain\GenU.Menus.Domain.csproj" />
+    <ProjectReference Include="..\Services\GenU.KIPS.User.Service\GenU.KIPS.User.Service.csproj" />
+  </ItemGroup>
+
+	<Target Name="RunBuildAndDeployDbScript"
+			AfterTargets="Build"
+			Condition="'$(Configuration)' == 'Debug'"
+			Inputs="
+			  ..\Db\GenU.KIPS.Database\bin\Debug\GenU.KIPS.Database.dacpac;
+			  ..\Db\GenU.BDF.Database\bin\Debug\GenU.BDF.Database.dacpac;
+			  ..\Db\GenU.ESR.Database\bin\Debug\GenU.ESR.Database.dacpac;
+			  ..\Db\GenU.Menus.Database\bin\Debug\GenU.Menus.Database.dacpac;
+			  ..\Db\GenU.SystemInterfaces.Database\bin\Debug\GenU.SystemInterfaces.Database.dacpac;
+			  ..\Db\GenU.TechOneInterfaces.Database\bin\Debug\GenU.TechOneInterfaces.Database.dacpac;
+			  ..\Db\GenU.Titan.Database\bin\Debug\GenU.Titan.Database.dacpac
+			"
+			Outputs="$(MSBuildProjectDirectory)\..\..\devops\localdb\BuildAndDeployDb.completed">
+	  <PropertyGroup>
+		<PowerShellExe Condition="'$(PowerShellExe)'==''">%WINDIR%\System32\WindowsPowerShell\v1.0\powershell.exe</PowerShellExe>
+		<BuildAndDeployDbScriptLocation Condition="'$(BuildAndDeployDbScriptLocation)'==''">$(MSBuildProjectDirectory)\..\..\devops\localdb\BuildAndDeployDb.ps1</BuildAndDeployDbScriptLocation>
+		<BuildAndDeployDbScriptDirectory Condition="'$(BuildAndDeployDbScriptDirectory)'==''">$(MSBuildProjectDirectory)\..\..\devops\localdb</BuildAndDeployDbScriptDirectory>
+	  </PropertyGroup>  
+	  <Exec Command="$(PowerShellExe) -NonInteractive -ExecutionPolicy Unrestricted -File $(BuildAndDeployDbScriptLocation) -MsBuildTargets deploy" WorkingDirectory="$(BuildAndDeployDbScriptDirectory)" />
+	</Target>
+
+</Project>

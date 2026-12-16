@@ -1,0 +1,52 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+publish/
+
+# Visual Studio and editor settings
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet packages
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+
+# Test and coverage output
+TestResults/
+[Bb]enchmarkDotNet.Artifacts/
+*.coverage
+*.coveragexml
+coverage/
+coverage.*
+playwright-report/
+test-results/
+
+# Frontend dependencies
+node_modules/
+
+# Publishing and local configuration
+*.publishsettings
+*.pubxml.user
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db

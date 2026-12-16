@@ -1,0 +1,130 @@
+﻿@inject IConfiguration Configuration
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="foot-header">
+                    KIPS <i class="fa fa-shopping-cart highlight"></i>
+                </div>
+                <div class="foot-links">
+                    <a href="/Purchase/Create">Create Purchase</a>
+                    <a href="/Reports">Browse Transactions</a>
+                    <a href="/Delegations">Delegations</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="foot-header">
+                    MatchWorks <i class="fa fa-gears highlight"></i>
+                </div>
+                <div class="foot-links">
+                    <a href="@Configuration["FooterLinks:Intranet"]">genU Intranet</a>
+                    <a href="@Configuration["FooterLinks:JPACDatabase"]">JP&amp;C Database</a>
+                    <a href="@Configuration["FooterLinks:DrillDownsDatabase"]">DrillDowns Database</a>
+                    <a href="@Configuration["FooterLinks:ClientDatabase"]">Client Database</a>
+                    <a href="@Configuration["FooterLinks:EmployersDatabase"]">Employers Database</a>
+                    <a href="@Configuration["FooterLinks:FileNotesDatabase"]">FileNotes Database</a>
+                    <a href="@Configuration["FooterLinks:VacanciesDatabase"]">Vacancies Database</a>
+                    <a href="@Configuration["FooterLinks:WageSubsidyDatabase"]">Wage Subsidy Database</a>
+                    <a href="@Configuration["FooterLinks:ClaimsDatabase"]">Claims Database</a>
+                    <a href="@Configuration["FooterLinks:MEGA"]">MEGA</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="foot-header">Finance <i class="fa fa-university highlight"></i></div>
+                <div class="foot-links">
+                    <a href="@Configuration["FooterLinks:CreatePaymentAccount"]">Create Payment Account</a>
+                    <a href="@Configuration["FooterLinks:CreatePaymentAccount"]">Payment Method Consolidation</a>
+                    <a href="@Configuration["FooterLinks:CreatePaymentAccount"]">Recurring One Off Suppliers</a>
+                    <a href="@Configuration["FooterLinks:CreatePaymentAccount"]">EFT Account Numbers With Mutiple ABNs</a>
+                </div>
+            </div>
+        </div>
+        <!--/row-->
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="row">
+                    <div class="col-md-12 d-flex justify-content-center">
+                        <img src="images/footer-bg.png" class="img-fluid" alt="KIPS">
+                    </div>
+                </div>
+
+                <div class="row contact-footer">
+                    <div class="col-md-7 doe">
+                        <a href="@Configuration["FooterLinks:DOE"]">DOE</a>
+                    </div>
+                    <div class="col-md-5 phone">
+                        <div class="row">
+                            <div class="col-md-1 text-right pt-2">
+                                <i class="fa fa-phone-square"></i>
+                            </div>
+                            <div class="col-md-5 text-left">
+                                <div class="number">
+                                    03 5229 8733
+                                </div>
+                                <div>
+                                    <small>MatchWorks Head Office</small>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="number">
+                                    03 5223 9111
+                                </div>
+                                <div>
+                                    <small><a href="@Configuration["FooterLinks:ITSoftwareDevelopers"]">IT Software Developers</a></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--/row 2-->
+                <div class="row final-footer">
+                    <div class="col-md-4">
+                        <a href="@Configuration["FooterLinks:Facebook"]">
+                            <img class="img-fluid" src="images/matchworks_fixed_small.png">
+                        </a>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div>Designed and built by the genU ICT Applications Team.</div>
+                        <div>
+                            IP Address:
+                            <span>10.0.2.91</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 d-flex justify-content-end text-right">
+                        <a href="@Configuration["FooterLinks:Facebook"]" class="social">
+                            <span class="fa-stack fa-lg">
+                                <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                                <i class="fab fa-facebook fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </a>
+                        <a href="@Configuration["FooterLinks:Twitter"]" class="social">
+                            <span class="fa-stack fa-lg">
+                                <i class="fas fa-circle fa-stack-2x text-info"></i>
+                                <i class="fab fa-twitter fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </a>
+                        <a href="@Configuration["FooterLinks:LinkedIn"]" class="social">
+                            <span class="fa-stack fa-lg">
+                                <i class="fas fa-circle fa-stack-2x text-inverse"></i>
+                                <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </a>
+                        <a href="@Configuration["FooterLinks:YouTube"]" class="social">
+                            <span class="fa-stack fa-lg">
+                                <i class="fas fa-circle fa-stack-2x text-danger"></i>
+                                <i class="fab fa-youtube fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--/container-->
+    </div>
+    <!--/footer-->
+
+</footer>

@@ -1,0 +1,100 @@
+﻿.main {
+    color:rgb(0, 31, 111);
+}
+
+    .main .intro-header {
+        min-height: 100vh; /* Fill at least the viewport height */
+        height: 100vh; /* Exactly the viewport height */
+        text-align: center;
+        color: #f8f8f8;
+        background: url(../images/intro-bg.jpg) no-repeat center center fixed;
+        background-size: cover;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end; /* Push children to the bottom */
+        padding-bottom: 250px; /* Adjust this value as needed */
+    }
+
+    @media (max-height: 600px) {
+        .main .intro-header {
+            padding-bottom: 100px !important;
+        }
+    }
+
+    @media (min-height: 1200px) {
+        .main .intro-header {
+            padding-bottom: 450px !important;
+        }
+    }
+
+        .main .intro-header .intro-message {
+            height: 100%;
+        }
+
+            .main .intro-header .intro-message .intro-logo {
+                max-width: 100%;
+                height: auto;
+            }
+
+
+            .main .intro-header .intro-message h3 {
+                text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.6);
+            }
+
+            .main .intro-header .intro-message .intro-divider {
+                width: 400px;
+                border-top: 1px solid #f8f8f8;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+            }
+
+            .main .intro-header .intro-message ul.intro-social-buttons {
+                display: flex;
+                flex-direction: row; /* Default, but explicit */
+                justify-content: center; /* Optional: center the buttons horizontally */
+                align-items: center; /* Optional: center vertically if needed */
+                gap: 16px; /* Optional: space between buttons */
+                padding-left: 0; /* Remove default ul padding */
+                margin: 0;
+                list-style: none; /* Remove bullets */
+            }
+
+                .main .intro-header .intro-message ul.intro-social-buttons li a {
+                    font-size: 14px;
+                }
+
+    .main .content-section-a, .main .content-section-b {
+        padding: 50px 0;
+    }
+
+    .main .content-section-a {
+        background: #f8f8f8 url(/images/bg_light2.png);
+    }
+
+    .main hr.section-heading-spacer {
+        width: 200px;
+        border-top: 3px solid #e7e7e7;
+        opacity:1;
+    }
+
+.main .banner {
+    padding: 100px 0;
+    color: #f8f8f8;
+    background: url(/images/banner-bg.jpg) no-repeat center center;
+    background-size: cover;
+}
+
+    .main .banner .list-inline li {
+        display: inline-block;
+        padding: 5px;
+    }
+
+        .main .banner .list-inline li a {
+            font-size:14px;
+        }
+
+.main .btn-lg {
+    padding: 18px 36px;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    border-radius: 0.4rem;
+}

@@ -1,0 +1,252 @@
+﻿@layout BaseLayout
+@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<div class="main">
+
+    <a name="KIPS"></a>
+    <div class="intro-header">
+        <div class="container">
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="intro-message d-flex flex-column align-items-center justify-content-center text-center">
+                        <img src="images/logos/genu_logo.png" class="intro-logo img-fluid" alt="KIPS">
+                        <h3 class="company">MatchWorks' Invoicing &amp; Purchasing Solution</h3>
+                        <hr class="intro-divider">
+                        <ul class="intro-social-buttons">
+                            <li>
+                                <a href="/Transaction/Wizard/Purchase" class="btn btn-custom-grey btn-lg">
+                                    <i class="fa fa-shopping-cart fa-fw"></i><span class="network-name">Create Purchase</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/InternalTransfer/Create" class="btn btn-custom-grey btn-lg">
+                                    <i class="fa fa-arrows-h fa-fw"></i> <span class="network-name">Internal Transfer</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/Reports" class="btn btn-custom-grey btn-lg">
+                                    <i class="fa fa-search fa-fw"></i><span class="network-name">Browse Transactions</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- /.container -->
+    </div>
+    <!-- /.intro-header -->
+    <!-- Page Content -->
+
+@*     <div class="locations">
+        <h4>Locations</h4>
+        @if (locations == null)
+        {
+            <p>Loading...</p>
+        }
+        else if (!locations.Any())
+        {
+            <p>No locations found.</p>
+        }
+        else
+        {
+            <ul>
+                @foreach (var loc in locations)
+                {
+                    <li>@loc.Name</li>
+                }
+            </ul>
+        }
+    </div> *@
+
+    <div class="content-section-a">
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5">
+                    <hr class="section-heading-spacer" />
+                    <h3 class="section-heading">Purchasing &amp; Invoicing</h3>
+                    <p class="section-lead">The genU employment services interface into our finance system, providing you with a simple purchasing and invoicing solution across all employment services sites.</p>
+                </div>
+                <div class="col-md-2">
+                    &nbsp;
+                </div>
+                <div class="col-md-5 d-flex justify-content-center align-items-center">
+                    <img class="section-image img-fluid" src="images/employment_services_fixed.png" alt="Employment Services">
+                </div>
+            </div>
+
+        </div>
+        <!-- /.container -->
+
+    </div>
+
+    <div class="content-section-b">
+
+        <div class="container">
+
+            <div class="row">
+                <div class="col-md-5 d-flex justify-content-center align-items-center">
+                    <img class="section-image img-fluid" src="images/workforce_australia_fixed.png" alt="Workforce Australia">
+                </div>
+                <div class="col-md-2">
+                    &nbsp;
+                </div>
+                <div class="col-md-5">
+                    <hr class="section-heading-spacer" />
+                    <h3 class="section-heading">Workforce Australia</h3>
+                    <p class="section-lead">Choose from thousands of participants and automatically generate purchase items and PMU commitments for upload to the Department of Employment. KIPS will help streamline the purchasing process for all participant related expenses. You can even combine Workforce Australia and DES jobseekers in the one KIPS transaction.</p>
+                </div>
+            </div>
+
+        </div>
+        <!-- /.container -->
+
+    </div>
+
+    <div class="content-section-a">
+
+        <div class="container">
+
+            <div class="row">
+                <div class="col-md-5">
+                    <hr class="section-heading-spacer" />
+                    <h3 class="section-heading">Disability Employment Services</h3>
+                    <p class="section-lead">Inbuilt customizations specific to the DES contract allows you to generate purchases specific to DES jobseekers.</p>
+                </div>
+                <div class="col-md-2">
+                    &nbsp;
+                </div>
+                <div class="col-md-5 d-flex justify-content-center align-items-center">
+                    <img class="section-image img-fluid" src="images/des_fixed.png" alt="">
+                </div>
+            </div>
+
+        </div>
+        <!-- /.container -->
+
+    </div>
+
+    <div class="content-section-b">
+
+        <div class="container">
+
+            <div class="row">
+                <div class="col-md-5 d-flex justify-content-center align-items-center">
+                    <img class="section-image img-fluid" src="images/workcoversa_fixed.png" alt="WorkCover South Australia">
+                </div>
+                <div class="col-md-2">
+                    &nbsp;
+                </div>
+                <div class="col-md-5">
+                    <hr class="section-heading-spacer" />
+                    <h2 class="section-heading">WorkCover South Australia</h2>
+                    <p class="section-lead">KIPS allows you to record client expenses and register claims for workcover related purchases.</p>
+                </div>
+            </div>
+
+        </div>
+        <!-- /.container -->
+
+    </div>
+
+    <div class="content-section-a">
+
+        <div class="container">
+
+            <div class="row">
+                <div class="col-md-5">
+                    <hr class="section-heading-spacer" />
+                    <h2 class="section-heading">Internal Transfers</h2>
+                    <p class="section-lead">KIPS allows you to cross charge between genU business units whilst providing value added functionality specific to your own set of business rules.</p>
+                </div>
+                <div class="col-md-2">
+                    &nbsp;
+                </div>
+                <div class="col-md-5 d-flex justify-content-center align-items-center">
+                    <img class="section-image img-fluid" src="images/karingal_training.png" alt="Internal Transfers">
+                </div>
+            </div>
+
+        </div>
+        <!-- /.container -->
+
+    </div>
+
+    <div class="content-section-b">
+
+        <div class="container">
+
+            <div class="row">
+                <div class="col-md-5 d-flex justify-content-center align-items-center">
+                    <img class="section-image img-fluid" src="images/doe_fixed.png" alt="Provider Multiple Upload">
+                </div>
+                <div class="col-md-2">
+                    &nbsp;
+                </div>
+                <div class="col-md-5">
+                    <hr class="section-heading-spacer" />
+                    <h2 class="section-heading">Provider Multiple Upload</h2>
+                    <p class="section-lead">KIPS can generate invoices for bulk uploading to DOE in a variety of formats including CSV, XML, TXT, and can have the ability to raise commitments and claims directly with DOE via web API or via a flat file import.</p>
+                </div>
+            </div>
+
+        </div>
+        <!-- /.container -->
+
+    </div>
+
+    <div class="content-section-a">
+
+        <div class="container">
+
+            <div class="row">
+                <div class="col-md-5">
+                    <hr class="section-heading-spacer" />
+                    <h2 class="section-heading">genU Supply Chain</h2>
+                    <p class="section-lead">KIPS processes purchase orders, jobseeker, client &amp; site related expenses directly into genU's ERP system through scheduled custom built integrations that meet your business needs.</p>
+                </div>
+            </div>
+
+        </div>
+        <!-- /.container -->
+
+    </div>
+
+    <div class="banner">
+
+        <div class="container">
+
+            <div class="row">
+                <div class="col-lg-5">
+                    <h2>Connect with ERP:</h2>
+                    <p class="lead text-light-gray">KIPS simplifies the procurement process by enabling controlled workflow through serveral connected systems through database interfaces.</p>
+                </div>
+                <div class="col-lg-7">
+                    <ul class="list-inline banner-social-buttons text-center">
+                        <li id="cphContent_cphMain_liCreatePurchase2">
+                            <a href="/Purchase/Create" class="btn btn-custom-grey btn-lg"><i class="fa fa-shopping-cart fa-fw"></i><span class="network-name">Create Purchase</span></a>
+                        </li>
+                        <li id="cphContent_cphMain_liKaringal_Create2">
+                            <a href="/InternalTransfer/Create" class="btn btn-custom-grey btn-lg"><i class="fa fa-arrows-h fa-fw"></i> <span class="network-name">Internal Transfer</span></a>
+                        </li>
+                        <li class="paddingtop">
+                            <a href="/Reports" class="btn btn-custom-grey btn-lg"><i class="fa fa-search fa-fw"></i><span class="network-name">Browse Transactions</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+        <!-- /.container -->
+
+    </div>
+    <!-- /.banner -->
+
+
+
+</div>

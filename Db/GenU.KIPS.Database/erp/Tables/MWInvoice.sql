@@ -1,0 +1,28 @@
+﻿CREATE TABLE [erp].[MWInvoice] (
+    [Id]           INT             IDENTITY (1, 1) NOT NULL,
+    [Row]          BIGINT          NULL,
+    [LdgName]      VARCHAR (8)     NULL,
+    [ACCNBRI]      VARCHAR (32)    NULL,
+    [Period]       SMALLINT        NULL,
+    [PDateI]       DATETIME        NULL,
+    [DocType]      VARCHAR (10)    NULL,
+    [DocDateI1]    DATETIME        NULL,
+    [DocRef1]      VARCHAR (30)    NULL,
+    [DocRef2]      VARCHAR (30)    NULL,
+    [Source]       VARCHAR (2)     NULL,
+    [Units1]       DECIMAL (18, 6) NULL,
+    [Amt1]         DECIMAL (14, 2) NULL,
+    [Narr1]        VARCHAR (40)    NULL,
+    [Narr2]        VARCHAR (40)    NULL,
+    [Narr3]        VARCHAR (40)    NULL,
+    [BatName]      VARCHAR (8)     NULL,
+    [BatCRDateI]   DATETIME        NULL,
+    [DocRef3]      VARCHAR (10)    NULL,
+    [AllocAmt1]    DECIMAL (14, 2) NULL,
+    [OSAmt1]       DECIMAL (14, 2) NULL,
+    [Status]       VARCHAR (2)     NULL,
+    [ImportedFrom] VARCHAR (20)    DEFAULT ('TechOne') NULL,
+    [ImportedDate] DATETIME2 (7)   NULL,
+    CONSTRAINT [PK_MWInvoice] PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+

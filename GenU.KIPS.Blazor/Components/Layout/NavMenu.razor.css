@@ -1,0 +1,28 @@
+.navbar {
+    background-color: #3fd3e1;
+    font-size: 0.9em;
+    color: #fff;
+}
+    .navbar .navbar-brand img {
+        height: 32px;
+        margin-right: 8px;
+    }
+
+    .navbar .navbar-search label {
+        color: #fff;
+        font-size: 0.9em;
+    }
+
+    .navbar .navbar-search input[type=text] {
+        width: 120px;
+        font-size: 0.9em;
+    }
+
+    .navbar .navbar-nav .nav-link {
+        color: #fff;
+        font-size:0.9em;
+    }
+
+    .navbar .dropdown-menu {
+        min-width: 350px !important;
+    }

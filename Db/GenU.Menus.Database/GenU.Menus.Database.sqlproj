@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>GenU.Menus.Database</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{949c5372-892d-4984-b83b-2dcb1802a028}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql140DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>GenU.Menus.Database</RootNamespace>
+    <AssemblyName>GenU.Menus.Database</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <IsChangeTrackingOn>True</IsChangeTrackingOn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="_Compare" />
+    <Folder Include="dbo\" />
+    <Folder Include="dbo\Tables\" />
+    <Folder Include="_ManualScripts" />
+    <Folder Include="_ManualScripts\PostDeployment" />
+    <Folder Include="_ManualScripts\PostDeployment\SeedData" />
+    <Folder Include="_ManualScripts\PostDeployment\TestData" />
+    <Folder Include="_ManualScripts\PreDeployment" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="_Compare\Menus_vs_Project.scmp" />
+    <None Include="Regenerate-PostDeployment.ps1" />
+    <None Include="Regenerate-PreDeployment.ps1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Tables\tblUsers.sql" />
+    <Build Include="dbo\Tables\tblOrgs.sql" />
+    <Build Include="dbo\Tables\tblWebsites.sql" />
+    <Build Include="dbo\Tables\tblUserWebsiteACL.sql" />
+    <Build Include="dbo\Tables\tblUserSiteACL.sql" />
+    <Build Include="dbo\Tables\tblUserDivisionBranchACL.sql" />
+    <Build Include="dbo\Tables\tblUserAccessTypesACL.sql" />
+    <Build Include="dbo\Tables\tblSiteSiteCodeACL.sql" />
+    <Build Include="dbo\Tables\tblSiteCodeBranchACL.sql" />
+    <Build Include="dbo\Tables\tblAccessTypes.sql" />
+    <Build Include="dbo\Tables\tblSites.sql" />
+    <Build Include="dbo\Tables\tblSiteCodes.sql" />
+    <Build Include="dbo\Tables\tblBranches.sql" />
+    <Build Include="dbo\Tables\tblSiteCodeManagerACL.sql" />
+    <Build Include="_ManualScripts\PostDeployment\SeedData\keep.sql" />
+    <Build Include="_ManualScripts\PostDeployment\TestData\keep.sql" />
+    <Build Include="_ManualScripts\PreDeployment\keep.sql" />
+    <None Include="_ManualScripts\PostDeployment\TestData\0001 - tblAccessTypes.sql" />
+    <None Include="_ManualScripts\PostDeployment\TestData\0002 - tblWebsites.sql" />
+    <None Include="_ManualScripts\PostDeployment\TestData\0010 - Test Users.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <PostDeploy Include="Script.PostDeployment.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <PreDeploy Include="Script.PreDeployment.sql" />
+  </ItemGroup>
+  <Target Name="RunRegeneratePreDeploymentScript" BeforeTargets="BeforeBuild">
+    <Exec Command="PowerShell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)Regenerate-PreDeployment.ps1&quot;" />
+  </Target>
+  <Target Name="RunRegeneratePostDeploymentScript" BeforeTargets="BeforeBuild">
+    <Exec Command="PowerShell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)Regenerate-PostDeployment.ps1&quot;" />
+  </Target>
+</Project>
