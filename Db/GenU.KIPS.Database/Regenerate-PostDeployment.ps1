@@ -24,8 +24,5 @@ DO NOT EDIT MANUALLY
 "-- Seed Data" | Out-File -Append -FilePath $outputFile -Encoding utf8
 WriteDirectory -folderPath "_ManualScripts\PostDeployment\SeedData"
 
-"-- Test Data" | Out-File -Append -FilePath $outputFile -Encoding utf8
-WriteDirectory -folderPath "_ManualScripts\PostDeployment\TestData"
-
 "-- Migration Scripts" | Out-File -Append -FilePath $outputFile -Encoding utf8
 WriteDirectory -folderPath "_ManualScripts\PostDeployment"

@@ -3,7 +3,8 @@ param (
     [string]$Configuration = "Debug",
     [string]$WebsitePath = (Join-Path $PSScriptRoot '..\..\GenU.KIPS.Blazor'),
     [bool]$DropAndCreate = $false,
-    [string]$MsBuildTargets = "build,deploy"
+    [string]$MsBuildTargets = "build",
+    [switch]$ForceTestData
 )
 
 function Get-ConnectionDetails {
@@ -25,6 +26,38 @@ function Get-ConnectionDetails {
     return @{
         Server = $dict["Data Source"]
         Name   = $dict["Initial Catalog"]
+    }
+}
+
+function Invoke-TestDataScripts {
+    param (
+        [System.IO.FileInfo[]]$Files,
+        [string]$SqlCmdPath,
+        [string]$Server,
+        [string]$Database,
+        [string]$MenusDatabaseName
+    )
+
+    foreach ($file in $Files) {
+        Write-Host "Applying test data from $($file.Name)..."
+        $arguments = @(
+            "-S"
+            $Server
+            "-d"
+            $Database
+            "-E"
+            "-b"
+            "-I"
+            "-v"
+            "Menus=$MenusDatabaseName"
+            "-i"
+            $file.FullName
+        )
+
+        & $SqlCmdPath @arguments
+        if ($LASTEXITCODE -ne 0) {
+            throw "Test-data script '$($file.Name)' failed with exit code $LASTEXITCODE."
+        }
     }
 }
 
@@ -50,6 +83,28 @@ if (!(Test-Path $appSettingsPath)) {
     exit 1
 }
 Write-Host "App Settings Path:: $appSettingsPath"
+
+$sqlPackageStorePath = Join-Path $env:USERPROFILE ".dotnet\tools\.store\microsoft.sqlpackage"
+$sqlPackageDll = Get-ChildItem -Path $sqlPackageStorePath -Filter "sqlpackage.dll" -Recurse -File |
+    Sort-Object LastWriteTime -Descending |
+    Select-Object -First 1 -ExpandProperty FullName
+if ([string]::IsNullOrWhiteSpace($sqlPackageDll)) {
+    Write-Error "Could not find the installed SqlPackage .NET tool under $sqlPackageStorePath"
+    exit 1
+}
+
+$sqlCmdSearchPath = Join-Path $env:ProgramFiles "Microsoft SQL Server\Client SDK\ODBC"
+$sqlCmdPath = if (Test-Path $sqlCmdSearchPath) {
+    Get-ChildItem -Path $sqlCmdSearchPath -Filter "SQLCMD.EXE" -Recurse -File |
+        Sort-Object LastWriteTime -Descending |
+        Select-Object -First 1 -ExpandProperty FullName
+} else {
+    $null
+}
+if ([string]::IsNullOrWhiteSpace($sqlCmdPath)) {
+    Write-Error "Could not find SQLCMD under $sqlCmdSearchPath"
+    exit 1
+}
 
 #--------------------------------------------------------------------------------------------------
 
@@ -84,6 +139,30 @@ $databaseProjects = @(
     }
 )
 
+$sqlCmdVariableProjects = @{
+    BDF = "BDF"
+    ESR = "ESR"
+    Menus = "Menus"
+    SystemInterfaces = "SystemInterfaces"
+    TechOneInterfaces = "TechOneInterfaces"
+    Titan = "Titan"
+}
+
+$testDataPath = Join-Path $DbPath "GenU.KIPS.Database\_ManualScripts\PostDeployment\TestData"
+if (!(Test-Path $testDataPath)) {
+    Write-Error "Could not find the KIPS test-data directory at $testDataPath"
+    exit 1
+}
+
+$testDataFiles = Get-ChildItem -LiteralPath $testDataPath -Filter "*.sql" -File | Sort-Object Name
+$testDataHashes = foreach ($file in $testDataFiles) {
+    "$($file.Name):$((Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash)"
+}
+$testDataHash = $testDataHashes -join "`n"
+$testDataHashFile = Join-Path $PSScriptRoot ".lastTestDataHash-KIPS"
+$lastTestDataHash = if (Test-Path $testDataHashFile) { (Get-Content $testDataHashFile -Raw).Trim() } else { "" }
+$testDataChanged = [string]::IsNullOrWhiteSpace($lastTestDataHash) -or $lastTestDataHash -ne $testDataHash
+
 foreach ($db in $databaseProjects) {
     if (!(Test-Path $db.projectPath)) {
         Write-Error "Could not find project file at $($db.projectPath)"
@@ -117,6 +196,7 @@ foreach ($db in $databaseProjects) {
     $fileHashes = Get-ChildItem -Recurse -Path $hashPath -File |
         Where-Object {
             $_.FullName -notmatch '\\(bin|obj)\\' -and
+            $_.FullName -notmatch '\\_ManualScripts\\PostDeployment\\TestData\\' -and
             $_.Extension -in @('.sql', '.sqlproj', '.refactorlog', '.props', '.targets')
         } |
         Sort-Object FullName |
@@ -140,17 +220,36 @@ foreach ($db in $databaseProjects) {
     if ($DropAndCreate -or $hashChanged) {
         Write-Host "Changes detected in database project - building and deploying..."
 
-        $connectionString = "Data Source=$TargetServer;Integrated Security=True;Pooling=False;Encrypt=False"
-        $escapedConnectionString = "`"$connectionString`""
+        $connectionString = "Data Source=$TargetServer;Initial Catalog=$TargetDatabase;Integrated Security=True;Pooling=False;Encrypt=False"
 
-        $arguments = @(
+        $buildArguments = @(
+            "msbuild"
             "`"$dBProjectPath`""
             "/restore"
             "/t:$MsBuildTargets"
             "/p:Configuration=$Configuration"
-            "/p:UpdateDatabase=true"
-            "/p:TargetConnectionString=$escapedConnectionString"
-            "/p:TargetDatabase=$TargetDatabase"
+            "/p:EnableProjectDataOnBuild=false"
+        )
+
+        $process = Start-Process -FilePath "$env:ProgramFiles\dotnet\dotnet.exe" `
+            -ArgumentList $buildArguments -Wait -NoNewWindow -PassThru
+
+        if ($process.ExitCode -ne 0) {
+            Write-Error "DACPAC build failed with exit code $($process.ExitCode)."
+            exit $process.ExitCode
+        }
+
+        $dacpacPath = Join-Path (Split-Path $dBProjectPath) "bin\$Configuration\$([System.IO.Path]::GetFileNameWithoutExtension($dBProjectPath)).dacpac"
+        if (!(Test-Path $dacpacPath)) {
+            Write-Error "Could not find the built DACPAC at $dacpacPath"
+            exit 1
+        }
+
+        $publishArguments = @(
+            "`"$sqlPackageDll`""
+            "/Action:Publish"
+            "/SourceFile:`"$dacpacPath`""
+            "/TargetConnectionString:`"$connectionString`""
             "/p:IncludeTransactionalScripts=true"
             "/p:GenerateSmartDefaults=true"
             "/p:BlockOnPossibleDataLoss=false"
@@ -160,14 +259,21 @@ foreach ($db in $databaseProjects) {
             "/p:DoNotDropObjectType=RoleMembership"
         )
 
-        if ($DropAndCreate) { 
-            $arguments += "/p:CreateNewDatabase=true" 
-        }   
+        if ($DropAndCreate) {
+            $publishArguments += "/p:CreateNewDatabase=true"
+        }
 
-        #Write-Host "Arguments: $arguments"
+        if ($db.projectName -eq "KIPS") {
+            foreach ($variableName in $sqlCmdVariableProjects.Keys) {
+                $referenceName = $sqlCmdVariableProjects[$variableName]
+                $referenceDatabase = $databaseProjects | Where-Object { $_.projectName -eq $referenceName }
+                $publishArguments += "/v:$variableName=$($referenceDatabase.connection.Name)"
+            }
+            $publishArguments += "/v:SQLBI=SQLBI"
+        }
 
-        $process = Start-Process -FilePath "$env:ProgramFiles\Microsoft Visual Studio\2022\Professional\MSBuild\Current\Bin\MSBuild.exe" `
-            -ArgumentList $arguments -Wait -NoNewWindow -PassThru
+        $process = Start-Process -FilePath "$env:ProgramFiles\dotnet\dotnet.exe" `
+            -ArgumentList $publishArguments -Wait -NoNewWindow -PassThru
 
         if ($process.ExitCode -ne 0) {
             Write-Error "DACPAC deployment failed with exit code $($process.ExitCode)."
@@ -177,6 +283,17 @@ foreach ($db in $databaseProjects) {
         Set-Content -Path $LastHashFile -Value $tempHash
     } else {
         Write-Host "No changes - skipping database project build."
+    }
+
+    if ($db.projectName -eq "KIPS") {
+        if ($ForceTestData -or $DropAndCreate -or $testDataChanged) {
+            $menusDatabase = $databaseProjects | Where-Object { $_.projectName -eq "Menus" } | Select-Object -First 1
+            $connectionString = "Data Source=$TargetServer;Initial Catalog=$TargetDatabase;Integrated Security=True;Pooling=False;Encrypt=False"
+            Invoke-TestDataScripts -Files $testDataFiles -SqlCmdPath $sqlCmdPath -Server $TargetServer -Database $TargetDatabase -MenusDatabaseName $menusDatabase.connection.Name
+            Set-Content -Path $testDataHashFile -Value $testDataHash
+        } else {
+            Write-Host "No test-data changes - skipping KIPS test-data scripts."
+        }
     }
 }
 

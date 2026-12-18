@@ -17,6 +17,11 @@ namespace GenU.KIPS.Blazor
 
             var builder = WebApplication.CreateBuilder(args);
 
+            if (builder.Environment.IsEnvironment("Local"))
+            {
+                builder.WebHost.UseStaticWebAssets();
+            }
+
             var services = builder.Services;
 
             // Add Azure Entra ID authentication

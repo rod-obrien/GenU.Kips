@@ -19,6 +19,9 @@
     [Source]        VARCHAR (20)    DEFAULT ('TechOne') NOT NULL,
     [AssignmentRef] VARCHAR (20)    NULL,
     [ImportedDate]  DATETIME        DEFAULT (getdate()) NULL,
+    [EmployeeId]    VARCHAR(50)     NULL,
+	[CardType]      VARCHAR(30)     NULL,
+	[Bank]          VARCHAR(6)      NULL,
     CONSTRAINT [PK_BankReconciliationStatement_1] PRIMARY KEY CLUSTERED ([Id] ASC)
 );
 

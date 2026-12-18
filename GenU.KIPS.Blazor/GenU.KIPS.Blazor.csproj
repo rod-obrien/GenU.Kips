@@ -26,8 +26,9 @@
 		<PowerShellExe Condition="'$(PowerShellExe)'==''">%WINDIR%\System32\WindowsPowerShell\v1.0\powershell.exe</PowerShellExe>
 		<BuildAndDeployDbScriptLocation Condition="'$(BuildAndDeployDbScriptLocation)'==''">$(MSBuildProjectDirectory)\..\devops\localdb\BuildAndDeployDb.ps1</BuildAndDeployDbScriptLocation>
 		<BuildAndDeployDbScriptDirectory Condition="'$(BuildAndDeployDbScriptDirectory)'==''">$(MSBuildProjectDirectory)\..\devops\localdb</BuildAndDeployDbScriptDirectory>
+		<ForceTestDataArgument Condition="'$(ForceTestData)' == 'true'">-ForceTestData</ForceTestDataArgument>
 	  </PropertyGroup>  
-	  <Exec Command="&quot;$(PowerShellExe)&quot; -NonInteractive -ExecutionPolicy Unrestricted -File &quot;$(BuildAndDeployDbScriptLocation)&quot;" WorkingDirectory="$(BuildAndDeployDbScriptDirectory)" />
+	  <Exec Command="&quot;$(PowerShellExe)&quot; -NonInteractive -ExecutionPolicy Unrestricted -File &quot;$(BuildAndDeployDbScriptLocation)&quot; $(ForceTestDataArgument)" WorkingDirectory="$(BuildAndDeployDbScriptDirectory)" />
 	</Target>
 
 </Project>

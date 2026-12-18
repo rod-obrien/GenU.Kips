@@ -47,6 +47,7 @@ node_modules/
 *.swp
 *~
 /devops/localdb/.lastBuildHash-*
+/devops/localdb/.lastTestDataHash-*
 /devops/localdb/.fileHashes-*.json
 /devops/localdb/BuildAndDeployDb.completed
 
